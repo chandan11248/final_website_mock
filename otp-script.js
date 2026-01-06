@@ -18,14 +18,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 otpBoxes[index + 1].focus();
             }
 
-            // Check if all boxes are filled
-            checkOTPComplete();
+            // No longer auto-navigate when complete
+            // User must press Enter to navigate
         });
 
-        // Handle backspace
+        // Handle backspace and Enter key
         box.addEventListener('keydown', function (e) {
             if (e.key === 'Backspace' && this.value === '' && index > 0) {
                 otpBoxes[index - 1].focus();
+            }
+
+            // Handle Enter key press
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyAndNavigate();
             }
         });
 
@@ -41,13 +47,11 @@ document.addEventListener('DOMContentLoaded', function () {
             // Focus last filled box or first empty
             const lastIndex = Math.min(pastedData.length - 1, otpBoxes.length - 1);
             otpBoxes[lastIndex].focus();
-
-            checkOTPComplete();
         });
     });
 
-    // Check if OTP is complete
-    function checkOTPComplete() {
+    // Verify OTP and navigate to dashboard
+    function verifyAndNavigate() {
         const otp = Array.from(otpBoxes).map(box => box.value).join('');
 
         if (otp.length === 4) {
@@ -56,6 +60,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Navigate to dashboard page
             window.location.href = 'dashboard.html';
+        } else {
+            // Show error if OTP is incomplete
+            alert('Please enter complete 4-digit OTP code.');
         }
     }
 

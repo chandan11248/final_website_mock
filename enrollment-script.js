@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const prevBtn = document.getElementById('prevBtn');
     const copyAddressCheckbox = document.getElementById('copyAddress');
 
-    const tabOrder = ['applicant', 'contact', 'family', 'appointment', 'preview'];
+    const tabOrder = ['applicant', 'contact', 'citizenship', 'family', 'appointment', 'preview'];
     let currentTabIndex = 0;
     let completedTabs = new Set();
 
@@ -111,16 +111,22 @@ document.addEventListener('DOMContentLoaded', function () {
             createRow('Date of Birth (BS)', getVal('dobNp')),
             createRow('Date of Birth (AD)', getVal('dobEn')),
             createRow('Birth Place', getVal('birthPlace')),
-            createRow('Citizenship No.', getVal('citizenshipNo')),
-            createRow('Citizenship Type', getVal('ccType')),
-            createRow('Issue District', getVal('district')),
-            createRow('Issue Date', getVal('issueDate')),
             createRow('Gender', getVal('gender')),
             createRow('Marital Status', getVal('maritalStatus')),
             createRow('Education', getVal('education')),
             createRow('Profession', getVal('profession')),
             createRow('Caste', getVal('caste')),
             createRow('Religion', getVal('religion'))
+        ].join('');
+
+        // Citizenship Details
+        const citizenshipRows = [
+            createRow('Citizenship No.', getVal('citizenshipNo')),
+            createRow('Citizenship Type', getVal('ccType')),
+            createRow('Issue District', getVal('district')),
+            createRow('Issue Date', getVal('issueDate')),
+            createRow('Front Photo', document.getElementById('citizenshipFront')?.getAttribute('data-compressed') ? 'Uploaded' : 'Not Uploaded'),
+            createRow('Back Photo', document.getElementById('citizenshipBack')?.getAttribute('data-compressed') ? 'Uploaded' : 'Not Uploaded')
         ].join('');
 
         // Contact Details
@@ -154,9 +160,14 @@ document.addEventListener('DOMContentLoaded', function () {
             // Grandfather
             createRow('Grandfather\'s Name (Np)', `${getVal('grandfatherFirstNameNp')} ${getVal('grandfatherLastNameNp')}`),
             createRow('Grandfather\'s Name (En)', `${getVal('grandfatherFirstNameEn')} ${getVal('grandfatherLastNameEn')}`),
+            // Grandmother
+            createRow('Grandmother\'s Name (Np)', `${getVal('grandmotherFirstNameNp')} ${getVal('grandmotherLastNameNp')}`),
+            createRow('Grandmother\'s Name (En)', `${getVal('grandmotherFirstNameEn')} ${getVal('grandmotherLastNameEn')}`),
             // Spouse
-            createRow('Spouse\'s Name (Np)', `${getVal('spouseFirstNameNp')} ${getVal('spouseLastNameNp')}`),
-            createRow('Spouse\'s Name (En)', `${getVal('spouseFirstNameEn')} ${getVal('spouseLastNameEn')}`)
+            maritalStatusEl && maritalStatusEl.value === 'married' ? [
+                createRow('Spouse\'s Name (Np)', `${getVal('spouseFirstNameNp')} ${getVal('spouseLastNameNp')}`),
+                createRow('Spouse\'s Name (En)', `${getVal('spouseFirstNameEn')} ${getVal('spouseLastNameEn')}`)
+            ].join('') : ''
         ].join('');
 
         // Appointment Details
@@ -168,6 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Build Full HTML
         previewContainer.innerHTML =
             createSection('Applicant Information', applicantRows) +
+            createSection('Citizenship Information', citizenshipRows) +
             createSection('Contact Details', contactRows) +
             createSection('Family Details', familyRows) +
             createSection('Appointment Details', apptRows);
@@ -226,37 +238,48 @@ document.addEventListener('DOMContentLoaded', function () {
     if (copyAddressCheckbox) {
         copyAddressCheckbox.addEventListener('change', function () {
             if (this.checked) {
-                // Copy values from permanent to temporary
-                const permState = document.getElementById('permState');
-                const permDistrict = document.getElementById('permDistrict');
-                const permLocalLevel = document.getElementById('permLocalLevel');
-                const permWardNo = document.getElementById('permWardNo');
-                const permVillage = document.getElementById('permVillage');
-                const permVillageEn = document.getElementById('permVillageEn');
-
-                const tempState = document.getElementById('tempState');
-                const tempDistrict = document.getElementById('tempDistrict');
-                const tempLocalLevel = document.getElementById('tempLocalLevel');
-                const tempWardNo = document.getElementById('tempWardNo');
-                const tempVillage = document.getElementById('tempVillage');
-                const tempVillageEn = document.getElementById('tempVillageEn');
-
-                if (permState && tempState) tempState.value = permState.value;
-                if (permDistrict && tempDistrict) tempDistrict.value = permDistrict.value;
-                if (permLocalLevel && tempLocalLevel) tempLocalLevel.value = permLocalLevel.value;
-                if (permWardNo && tempWardNo) tempWardNo.value = permWardNo.value;
-                if (permVillage && tempVillage) tempVillage.value = permVillage.value;
-                if (permVillageEn && tempVillageEn) tempVillageEn.value = permVillageEn.value;
+                const fields = ['State', 'District', 'LocalLevel', 'WardNo', 'Village', 'VillageEn'];
+                fields.forEach(f => {
+                    const permEl = document.getElementById(`perm${f}`);
+                    const tempEl = document.getElementById(`temp${f}`);
+                    if (permEl && tempEl) tempEl.value = permEl.value;
+                });
             } else {
-                // Clear temporary address fields
-                document.getElementById('tempState').value = '';
-                document.getElementById('tempDistrict').value = '';
-                document.getElementById('tempLocalLevel').value = '';
-                document.getElementById('tempWardNo').value = '';
-                document.getElementById('tempVillage').value = '';
-                document.getElementById('tempVillageEn').value = '';
+                ['State', 'District', 'LocalLevel', 'WardNo', 'Village', 'VillageEn'].forEach(f => {
+                    const tempEl = document.getElementById(`temp${f}`);
+                    if (tempEl) tempEl.value = '';
+                });
             }
         });
+    }
+
+
+    // Auto-convert DOB (Mock logic)
+    const dobNpEl = document.getElementById('dobNp');
+    const dobEnEl = document.getElementById('dobEn');
+    if (dobNpEl && dobEnEl) {
+        dobNpEl.addEventListener('input', function () {
+            const val = this.value;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+                // Mock: BS to AD offset is ~56 years, 8 months, 17 days
+                const [y, m, d] = val.split('-').map(Number);
+                const adYear = y - 57;
+                const adMonth = m; // Approximate
+                const adDay = d; // Approximate
+                dobEnEl.value = `${adYear}-${String(adMonth).padStart(2, '0')}-${String(adDay).padStart(2, '0')}`;
+            }
+        });
+    }
+
+    // Marital Status Logic
+    const maritalStatusEl = document.getElementById('maritalStatus');
+    const spouseSection = document.getElementById('spouseSection');
+    if (maritalStatusEl && spouseSection) {
+        maritalStatusEl.addEventListener('change', function () {
+            spouseSection.style.display = (this.value === 'married') ? 'block' : 'none';
+        });
+        // Initial state
+        spouseSection.style.display = (maritalStatusEl.value === 'married') ? 'block' : 'none';
     }
 
     // Form submission
@@ -274,6 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
             dobNp: document.getElementById('dobNp')?.value || '',
             dobEn: document.getElementById('dobEn')?.value || '',
             birthPlace: document.getElementById('birthPlace')?.value || '',
+            // Citizenship Details
             citizenshipNo: document.getElementById('citizenshipNo')?.value || '',
             ccType: document.getElementById('ccType')?.value || '',
             issueDate: document.getElementById('issueDate')?.value || '',
@@ -299,17 +323,83 @@ document.addEventListener('DOMContentLoaded', function () {
             tempLocalLevel: document.getElementById('tempLocalLevel')?.value || '',
             tempWardNo: document.getElementById('tempWardNo')?.value || '',
             tempVillage: document.getElementById('tempVillage')?.value || '',
-            tempVillageEn: document.getElementById('tempVillageEn')?.value || ''
+            tempVillageEn: document.getElementById('tempVillageEn')?.value || '',
+
+            // Citizenship Documents (metadata)
+            citizenshipFront: document.getElementById('citizenshipFront')?.getAttribute('data-compressed') ? 'Uploaded (Compressed)' : '',
+            citizenshipBack: document.getElementById('citizenshipBack')?.getAttribute('data-compressed') ? 'Uploaded (Compressed)' : '',
+
+            // Additional Contact Info
+            contactPhone: document.getElementById('phoneNo')?.value || '',
+
+            // Family Details (Streamlined submission)
+            familyData: {
+                father: { nameNp: `${getVal('fatherFirstNameNp')} ${getVal('fatherLastNameNp')}`, nin: getVal('fatherNIN') },
+                mother: { nameNp: `${getVal('motherFirstNameNp')} ${getVal('motherLastNameNp')}`, nin: getVal('motherNIN') },
+                grandfather: { nameNp: `${getVal('grandfatherFirstNameNp')} ${getVal('grandfatherLastNameNp')}`, nin: getVal('grandfatherNIN') },
+                grandmother: { nameNp: `${getVal('grandmotherFirstNameNp')} ${getVal('grandmotherLastNameNp')}`, nin: getVal('grandmotherNIN') },
+                spouse: maritalStatusEl && maritalStatusEl.value === 'married' ? { nameNp: `${getVal('spouseFirstNameNp')} ${getVal('spouseLastNameNp')}`, nin: getVal('spouseNIN') } : null
+            }
         };
+
+        // Helper function for getVal
+        function getVal(id) {
+            const el = document.getElementById(id);
+            return el ? el.value : '';
+        }
 
         // Store data
         localStorage.setItem('nid_enrollment', JSON.stringify(formData));
 
-        // Show success message
-        alert('Application submitted successfully!\n\nRequest No: ' + formData.requestNo);
+        // Show success modal instead of alert
+        showSuccessModal(formData.requestNo);
+    }
 
-        // Redirect to dashboard
-        window.location.href = 'dashboard.html';
+    // Success Modal Function
+    function showSuccessModal(referenceId) {
+        const modal = document.getElementById('successModal');
+        const modalRefId = document.getElementById('modalReferenceId');
+        const modalOkBtn = document.getElementById('modalOkBtn');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+        // Set reference ID
+        if (modalRefId) {
+            modalRefId.textContent = referenceId;
+        }
+
+        // Show modal
+        if (modal) {
+            modal.classList.add('show');
+        }
+
+        // Close button handler
+        const closeModal = () => {
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            // Redirect to dashboard after a short delay
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 300);
+        };
+
+        // Add event listeners
+        if (modalOkBtn) {
+            modalOkBtn.addEventListener('click', closeModal);
+        }
+
+        if (modalCloseBtn) {
+            modalCloseBtn.addEventListener('click', closeModal);
+        }
+
+        // Close on overlay click
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
     }
 
     // Set today's date for DOB field
@@ -400,4 +490,109 @@ document.addEventListener('DOMContentLoaded', function () {
         const nepaliDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
         return num.toString().split('').map(d => nepaliDigits[d]).join('');
     }
+
+    // --- Image Compression Logic ---
+    const MAX_SIZE_KB = 500;
+
+    function handleFileUpload(inputId, previewId, cardId) {
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        const card = document.getElementById(cardId);
+        const suffix = inputId.toLowerCase().includes('front') ? 'Front' : 'Back';
+
+        const originalSizeEl = document.getElementById(`originalSize${suffix}`);
+        const compressedSizeEl = document.getElementById(`compressedSize${suffix}`);
+        const savingsEl = document.getElementById(`savings${suffix}`);
+        const statusHeader = card?.querySelector('.status-header');
+
+        if (!input) return;
+
+        input.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Show card and set to processing
+            card.classList.add('visible');
+            statusHeader.className = 'status-header processing';
+            statusHeader.innerHTML = '<div class="loading-spinner"></div><span>प्रशोधन हुँदैछ...</span>';
+            preview.classList.remove('visible');
+
+            compressImage(file, MAX_SIZE_KB, function (compressedDataUrl) {
+                // Determine size saving
+                const originalSize = file.size / 1024;
+                const compressedSize = (compressedDataUrl.length * 3 / 4) / 1024; // approx base64 size
+                const savings = ((originalSize - compressedSize) / originalSize * 100).toFixed(1);
+
+                // Update UI
+                preview.innerHTML = `<img src="${compressedDataUrl}" alt="Preview" class="preview-img">`;
+                preview.classList.add('visible');
+
+                originalSizeEl.textContent = `${originalSize.toFixed(2)} KB`;
+                compressedSizeEl.textContent = `${compressedSize.toFixed(2)} KB`;
+                savingsEl.textContent = `${savings}% बचत - सफलतापूर्वक खुम्चाइयो`;
+
+                statusHeader.className = 'status-header success';
+                statusHeader.innerHTML = '<span class="success-icon">✅</span><span>सफलतापूर्वक खुम्चाइयो</span>';
+
+                // Store compressed data in attribute for submission
+                input.setAttribute('data-compressed', compressedDataUrl);
+            });
+        });
+    }
+
+    function compressImage(file, maxSizeKB, callback) {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = function (event) {
+            const img = new Image();
+            img.src = event.target.result;
+            img.onload = function () {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+
+                // Max dimensions to avoid massive canvas
+                const MAX_DIM = 1600;
+                if (width > MAX_DIM || height > MAX_DIM) {
+                    if (width > height) {
+                        height = Math.round(height * (MAX_DIM / width));
+                        width = MAX_DIM;
+                    } else {
+                        width = Math.round(width * (MAX_DIM / height));
+                        height = MAX_DIM;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                let quality = 0.9;
+                let dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+                // Reduce quality until size is under limit
+                // Simple iterative approach
+                const checkSize = (url) => (url.length * 3 / 4) / 1024;
+
+                const attemptCompression = () => {
+                    let currentSize = checkSize(dataUrl);
+                    if (currentSize > maxSizeKB && quality > 0.1) {
+                        quality -= 0.1;
+                        dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        attemptCompression();
+                    } else {
+                        callback(dataUrl);
+                    }
+                };
+
+                attemptCompression();
+            };
+        };
+    }
+
+    // Initialize file handlers
+    handleFileUpload('citizenshipFront', 'previewFront', 'cardFront');
+    handleFileUpload('citizenshipBack', 'previewBack', 'cardBack');
+
 });
