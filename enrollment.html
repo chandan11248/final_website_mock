@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal NID - New Enrollment</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="enrollment.css">
+</head>
+
+<body class="dashboard-body">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <img src="assets/nepal-emblem.png" alt="Nepal Government Emblem" class="header-emblem">
+            <div class="header-text">
+                <span class="gov-text">Government of Nepal</span>
+                <span class="ministry-text">Ministry of Home Affairs</span>
+                <span class="dept-text">Department of National ID and Civil Registration</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <img src="assets/flagmov.gif" alt="Nepal Flag" class="nepal-flag" id="nepalFlag">
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            Home
+        </a>
+    </nav>
+
+    <!-- Tab Navigation -->
+    <div class="tab-container">
+        <div class="tabs">
+            <div class="tab active" data-tab="applicant">Applicant Data</div>
+            <div class="tab" data-tab="contact">Contact Details</div>
+            <div class="tab" data-tab="family">Family Details</div>
+            <div class="tab" data-tab="appointment">Appointment</div>
+            <div class="tab" data-tab="preview">Preview</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="enrollment-main">
+        <div class="form-header">
+            <span class="mandatory-note">*These fields are mandatory</span>
+            <div class="request-info">
+                <span>Request No.</span>
+                <input type="text" class="request-number" id="requestNo" value="1750122251646" readonly>
+            </div>
+        </div>
+
+        <!-- Applicant Data Tab -->
+        <div class="tab-content active" id="applicant-content">
+            <!-- Main Applicant Data Section -->
+            <fieldset class="form-section">
+                <legend>Main Applicant Data</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पहिलो नाम<span class="required">*</span></label>
+                            <input type="text" id="firstNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>First Name<span class="required">*</span></label>
+                            <input type="text" id="firstNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>बीचको नाम</label>
+                            <input type="text" id="middleNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="middleNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>थर<span class="required">*</span></label>
+                            <input type="text" id="lastNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name<span class="required">*</span></label>
+                            <input type="text" id="lastNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>जन्म मिति<span class="required">*</span></label>
+                            <input type="text" id="dobNp" class="form-input" placeholder="YYYY-MM-DD">
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth<span class="required">*</span></label>
+                            <input type="date" id="dobEn" class="form-input" value="2026-01-05">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>जन्म स्थान<span class="required">*</span></label>
+                            <select id="birthPlace" class="form-select">
+                                <option value="">SELECT BIRTH PLACE</option>
+                                <option value="kathmandu">Kathmandu</option>
+                                <option value="pokhara">Pokhara</option>
+                                <option value="lalitpur">Lalitpur</option>
+                                <option value="bhaktapur">Bhaktapur</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>नागरिकता न.<span class="required">*</span></label>
+                            <input type="text" id="citizenshipNo" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>नागरिकताको किसिम<span class="required">*</span></label>
+                            <select id="ccType" class="form-select">
+                                <option value="">SELECT CC TYPE</option>
+                                <option value="descent">By Descent</option>
+                                <option value="birth">By Birth</option>
+                                <option value="naturalized">Naturalized</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>जारी मिति</label>
+                            <input type="text" id="issueDate" class="form-input" placeholder="YYYY-MM-DD">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>जारी जिल्ला<span class="required">*</span></label>
+                            <select id="district" class="form-select">
+                                <option value="">SELECT DISTRICT</option>
+                                <option value="kathmandu">Kathmandu</option>
+                                <option value="lalitpur">Lalitpur</option>
+                                <option value="bhaktapur">Bhaktapur</option>
+                                <option value="kaski">Kaski</option>
+                            </select>
+                        </div>
+                        <div class="form-group"></div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Additional Information Section -->
+            <fieldset class="form-section">
+                <legend>Additional Information</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>लिंग<span class="required">*</span></label>
+                            <select id="gender" class="form-select">
+                                <option value="">SELECT GENDER</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>वैवाहिक स्थिति<span class="required">*</span></label>
+                            <select id="maritalStatus" class="form-select">
+                                <option value="">SELECT MARITAL STATUS</option>
+                                <option value="single">Single</option>
+                                <option value="married">Married</option>
+                                <option value="divorced">Divorced</option>
+                                <option value="widowed">Widowed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>विलुप्तको मिति<span class="required">*</span></label>
+                            <select id="known" class="form-select">
+                                <option value="known">KNOWN</option>
+                                <option value="unknown">UNKNOWN</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>शैक्षिक योग्यता</label>
+                            <select id="education" class="form-select">
+                                <option value="">SELECT EDUCATION</option>
+                                <option value="illiterate">Illiterate</option>
+                                <option value="primary">Primary</option>
+                                <option value="secondary">Secondary</option>
+                                <option value="higher_secondary">Higher Secondary</option>
+                                <option value="bachelor">Bachelor</option>
+                                <option value="master">Master</option>
+                                <option value="phd">PhD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>व्यवसाय</label>
+                            <select id="profession" class="form-select">
+                                <option value="">SELECT PROFESSION</option>
+                                <option value="government">Government Service</option>
+                                <option value="private">Private Service</option>
+                                <option value="business">Business</option>
+                                <option value="agriculture">Agriculture</option>
+                                <option value="student">Student</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>जात/जाति</label>
+                            <select id="caste" class="form-select">
+                                <option value="">SELECT CASTE</option>
+                                <option value="brahmin">Brahmin</option>
+                                <option value="chhetri">Chhetri</option>
+                                <option value="newar">Newar</option>
+                                <option value="gurung">Gurung</option>
+                                <option value="magar">Magar</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>धर्म</label>
+                            <select id="religion" class="form-select">
+                                <option value="">SELECT RELIGION</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="buddhist">Buddhist</option>
+                                <option value="muslim">Muslim</option>
+                                <option value="christian">Christian</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <!-- Contact Details Tab -->
+        <div class="tab-content" id="contact-content">
+            <!-- Applicant's Permanent Address -->
+            <fieldset class="form-section">
+                <legend>Applicant's Permanent Address</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>फोन नं.</label>
+                            <input type="tel" id="phoneNo" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>मोबाईल नं.</label>
+                            <input type="tel" id="mobileNo" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>प्रदेश<span class="required">*</span></label>
+                            <select id="permState" class="form-select">
+                                <option value="">SELECT STATE</option>
+                                <option value="1">Province 1</option>
+                                <option value="2">Madhesh Province</option>
+                                <option value="3">Bagmati Province</option>
+                                <option value="4">Gandaki Province</option>
+                                <option value="5">Lumbini Province</option>
+                                <option value="6">Karnali Province</option>
+                                <option value="7">Sudurpashchim Province</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>जिल्ला<span class="required">*</span></label>
+                            <select id="permDistrict" class="form-select">
+                                <option value="">SELECT DISTRICT</option>
+                                <option value="kathmandu">Kathmandu</option>
+                                <option value="lalitpur">Lalitpur</option>
+                                <option value="bhaktapur">Bhaktapur</option>
+                                <option value="kaski">Kaski</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>गा.पा./न.पा.<span class="required">*</span></label>
+                            <select id="permLocalLevel" class="form-select">
+                                <option value="">SELECT LOCAL-LEVEL</option>
+                                <option value="municipality">Municipality</option>
+                                <option value="rural">Rural Municipality</option>
+                                <option value="metropolitan">Metropolitan City</option>
+                                <option value="sub_metropolitan">Sub-Metropolitan City</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>वडा नं.<span class="required">*</span></label>
+                            <input type="text" id="permWardNo" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>गाउँ/टोल<span class="required">*</span></label>
+                            <input type="text" id="permVillage" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Village/Tole<span class="required">*</span></label>
+                            <input type="text" id="permVillageEn" class="form-input">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Applicant's Temporary Address -->
+            <fieldset class="form-section">
+                <legend>Applicant's Temporary Address</legend>
+                <div class="copy-address-container">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="copyAddress">
+                        <span>Copy Permanent Address to Temporary Address</span>
+                    </label>
+                </div>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>प्रदेश</label>
+                            <select id="tempState" class="form-select">
+                                <option value="">SELECT STATE</option>
+                                <option value="1">Province 1</option>
+                                <option value="2">Madhesh Province</option>
+                                <option value="3">Bagmati Province</option>
+                                <option value="4">Gandaki Province</option>
+                                <option value="5">Lumbini Province</option>
+                                <option value="6">Karnali Province</option>
+                                <option value="7">Sudurpashchim Province</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>जिल्ला</label>
+                            <select id="tempDistrict" class="form-select">
+                                <option value="">SELECT DISTRICT</option>
+                                <option value="kathmandu">Kathmandu</option>
+                                <option value="lalitpur">Lalitpur</option>
+                                <option value="bhaktapur">Bhaktapur</option>
+                                <option value="kaski">Kaski</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>गा.पा./न.पा.</label>
+                            <select id="tempLocalLevel" class="form-select">
+                                <option value="">SELECT LOCAL-LEVEL</option>
+                                <option value="municipality">Municipality</option>
+                                <option value="rural">Rural Municipality</option>
+                                <option value="metropolitan">Metropolitan City</option>
+                                <option value="sub_metropolitan">Sub-Metropolitan City</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>वडा नं.</label>
+                            <input type="text" id="tempWardNo" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>गाउँ/टोल</label>
+                            <input type="text" id="tempVillage" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Village/Tole</label>
+                            <input type="text" id="tempVillageEn" class="form-input">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <!-- Family Details Tab -->
+        <div class="tab-content" id="family-content">
+            <!-- Father's Details -->
+            <fieldset class="form-section">
+                <legend>Father's Details</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पहिलो नाम<span class="required">*</span></label>
+                            <input type="text" id="fatherFirstNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>First Name<span class="required">*</span></label>
+                            <input type="text" id="fatherFirstNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>बीचको नाम</label>
+                            <input type="text" id="fatherMiddleNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="fatherMiddleNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>थर<span class="required">*</span></label>
+                            <input type="text" id="fatherLastNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name<span class="required">*</span></label>
+                            <input type="text" id="fatherLastNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>नागरिकता प्रमाणपत्र नं.</label>
+                            <input type="text" id="fatherCCNumber" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>राष्ट्रिय परिचय नं.</label>
+                            <input type="text" id="fatherNIN" class="form-input" maxlength="10">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>राष्ट्रियता</label>
+                            <input type="text" id="fatherNationalityNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Nationality</label>
+                            <input type="text" id="fatherNationalityEn" class="form-input" value="Nepali">
+                        </div>
+                    </div>
+                </div>
+                <!-- Father's Permanent Address -->
+                <fieldset class="form-section nested-fieldset">
+                    <legend>Father's Permanent Address</legend>
+                    <div class="copy-address-container">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="copyFatherAddress">
+                            <span>Copy Applicant's Permanent Address to Father's Permanent Address</span>
+                        </label>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>प्रदेश</label>
+                                <select id="fatherState" class="form-select">
+                                    <option value="">SELECT STATE</option>
+                                    <option value="1">Province 1</option>
+                                    <option value="2">Madhesh Province</option>
+                                    <option value="3">Bagmati Province</option>
+                                    <option value="4">Gandaki Province</option>
+                                    <option value="5">Lumbini Province</option>
+                                    <option value="6">Karnali Province</option>
+                                    <option value="7">Sudurpashchim Province</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>जिल्ला</label>
+                                <select id="fatherDistrict" class="form-select">
+                                    <option value="">SELECT DISTRICT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>गा.पा./न.पा.</label>
+                                <select id="fatherLocalLevel" class="form-select">
+                                    <option value="">SELECT LOCAL-LEVEL</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>वडा नं.</label>
+                                <input type="text" id="fatherWardNo" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>गाउँ/टोल</label>
+                                <input type="text" id="fatherVillage" class="form-input">
+                            </div>
+                            <div class="form-group"></div>
+                        </div>
+                    </div>
+                </fieldset>
+            </fieldset>
+
+            <!-- Mother's Details -->
+            <fieldset class="form-section">
+                <legend>Mother's Details</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पहिलो नाम<span class="required">*</span></label>
+                            <input type="text" id="motherFirstNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>First Name<span class="required">*</span></label>
+                            <input type="text" id="motherFirstNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>बीचको नाम</label>
+                            <input type="text" id="motherMiddleNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="motherMiddleNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>थर<span class="required">*</span></label>
+                            <input type="text" id="motherLastNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name<span class="required">*</span></label>
+                            <input type="text" id="motherLastNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>नागरिकता प्रमाणपत्र नं.</label>
+                            <input type="text" id="motherCCNumber" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>राष्ट्रिय परिचय नं.</label>
+                            <input type="text" id="motherNIN" class="form-input" maxlength="10">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>राष्ट्रियता</label>
+                            <input type="text" id="motherNationalityNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Nationality</label>
+                            <input type="text" id="motherNationalityEn" class="form-input" value="Nepali">
+                        </div>
+                    </div>
+                </div>
+                <!-- Mother's Permanent Address -->
+                <fieldset class="form-section nested-fieldset">
+                    <legend>Mother's Permanent Address</legend>
+                    <div class="copy-address-container">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="copyMotherAddress">
+                            <span>Copy Applicant's Permanent Address to Mother's Permanent Address</span>
+                        </label>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>प्रदेश</label>
+                                <select id="motherState" class="form-select">
+                                    <option value="">SELECT STATE</option>
+                                    <option value="1">Province 1</option>
+                                    <option value="2">Madhesh Province</option>
+                                    <option value="3">Bagmati Province</option>
+                                    <option value="4">Gandaki Province</option>
+                                    <option value="5">Lumbini Province</option>
+                                    <option value="6">Karnali Province</option>
+                                    <option value="7">Sudurpashchim Province</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>जिल्ला</label>
+                                <select id="motherDistrict" class="form-select">
+                                    <option value="">SELECT DISTRICT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>गा.पा./न.पा.</label>
+                                <select id="motherLocalLevel" class="form-select">
+                                    <option value="">SELECT LOCAL-LEVEL</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>वडा नं.</label>
+                                <input type="text" id="motherWardNo" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>गाउँ/टोल</label>
+                                <input type="text" id="motherVillage" class="form-input">
+                            </div>
+                            <div class="form-group"></div>
+                        </div>
+                    </div>
+                </fieldset>
+            </fieldset>
+
+            <!-- Grandfather's Details -->
+            <fieldset class="form-section">
+                <legend>Grandfather's Details</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पहिलो नाम<span class="required">*</span></label>
+                            <input type="text" id="grandfatherFirstNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>First Name<span class="required">*</span></label>
+                            <input type="text" id="grandfatherFirstNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>बीचको नाम</label>
+                            <input type="text" id="grandfatherMiddleNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="grandfatherMiddleNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>थर<span class="required">*</span></label>
+                            <input type="text" id="grandfatherLastNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name<span class="required">*</span></label>
+                            <input type="text" id="grandfatherLastNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>नागरिकता प्रमाणपत्र नं.</label>
+                            <input type="text" id="grandfatherCCNumber" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>राष्ट्रिय परिचय नं.</label>
+                            <input type="text" id="grandfatherNIN" class="form-input" maxlength="10">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>राष्ट्रियता</label>
+                            <input type="text" id="grandfatherNationalityNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Nationality</label>
+                            <input type="text" id="grandfatherNationalityEn" class="form-input" value="Nepali">
+                        </div>
+                    </div>
+                </div>
+                <!-- Grandfather's Permanent Address -->
+                <fieldset class="form-section nested-fieldset">
+                    <legend>Grandfather's Permanent Address</legend>
+                    <div class="copy-address-container">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="copyGrandfatherAddress">
+                            <span>Copy Applicant's Permanent Address to Grandfather's Permanent Address</span>
+                        </label>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>प्रदेश</label>
+                                <select id="grandfatherState" class="form-select">
+                                    <option value="">SELECT STATE</option>
+                                    <option value="1">Province 1</option>
+                                    <option value="2">Madhesh Province</option>
+                                    <option value="3">Bagmati Province</option>
+                                    <option value="4">Gandaki Province</option>
+                                    <option value="5">Lumbini Province</option>
+                                    <option value="6">Karnali Province</option>
+                                    <option value="7">Sudurpashchim Province</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>जिल्ला</label>
+                                <select id="grandfatherDistrict" class="form-select">
+                                    <option value="">SELECT DISTRICT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>गा.पा./न.पा.</label>
+                                <select id="grandfatherLocalLevel" class="form-select">
+                                    <option value="">SELECT LOCAL-LEVEL</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>वडा नं.</label>
+                                <input type="text" id="grandfatherWardNo" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>गाउँ/टोल</label>
+                                <input type="text" id="grandfatherVillage" class="form-input">
+                            </div>
+                            <div class="form-group"></div>
+                        </div>
+                    </div>
+                </fieldset>
+            </fieldset>
+
+            <!-- Grandmother's Details -->
+            <fieldset class="form-section">
+                <legend>Grandmother's Details</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पहिलो नाम<span class="required">*</span></label>
+                            <input type="text" id="grandmotherFirstNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>First Name<span class="required">*</span></label>
+                            <input type="text" id="grandmotherFirstNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>बीचको नाम</label>
+                            <input type="text" id="grandmotherMiddleNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="grandmotherMiddleNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>थर<span class="required">*</span></label>
+                            <input type="text" id="grandmotherLastNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name<span class="required">*</span></label>
+                            <input type="text" id="grandmotherLastNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>राष्ट्रिय परिचय नं.</label>
+                            <input type="text" id="grandmotherNIN" class="form-input" maxlength="10">
+                        </div>
+                        <div class="form-group"></div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Spouse's Details -->
+            <fieldset class="form-section" id="spouseSection">
+                <legend>Spouse's Details</legend>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पहिलो नाम</label>
+                            <input type="text" id="spouseFirstNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="spouseFirstNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>बीचको नाम</label>
+                            <input type="text" id="spouseMiddleNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            <input type="text" id="spouseMiddleNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>थर</label>
+                            <input type="text" id="spouseLastNameNp" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="spouseLastNameEn" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>नागरिकता प्रमाणपत्र नं.</label>
+                            <input type="text" id="spouseCCNumber" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>राष्ट्रिय परिचय नं.</label>
+                            <input type="text" id="spouseNIN" class="form-input" maxlength="10">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <!-- Appointment Tab -->
+        <div class="tab-content" id="appointment-content">
+            <fieldset class="form-section" style="border: 1px solid #1976D2; border-radius: 20px;">
+                <legend
+                    style="color: #1976D2; border: none; background: transparent; font-size: 18px; padding: 0 10px;">
+                    Appointment Details</legend>
+                <div class="form-grid" style="padding: 20px;">
+                    <div class="form-row" style="align-items: center;">
+                        <div class="form-group" style="flex: 2;">
+                            <label style="font-size: 16px;">बायोमेट्रिक दिने स्थान <span class="required"
+                                    style="color: red;">*</span></label>
+                            <select id="appointmentLocation" class="form-select" style="width: 100%;">
+                                <option value="">SELECT APPOINTMENT LOCATION</option>
+                                <option value="kathmandu">DAO Kathmandu/जिल्ला प्रशासन कार्यालय काठमाडौँ</option>
+                                <option value="narayanhiti">Narayanhiti Durbar(Old Departmet of Passport)/नारायणहिटी
+                                    दरबार (पुरानो राहदानी विभाग)</option>
+                                <option value="lalitpur">DAO Lalitpur/जिल्ला प्रशासन कार्यालय ललितपुर</option>
+                                <option value="jhapa">DAO Jhapa/जिल्ला प्रशासन कार्यालय झापा</option>
+                                <option value="morang">DAO Morang/जिल्ला प्रशासन कार्यालय मोरङ</option>
+                                <option value="sunsari">DAO Sunsari/जिल्ला प्रशासन कार्यालय सुनसरी</option>
+                                <option value="dharan">DAO Dharan/ईलाका प्रशासन कार्यालय धरान</option>
+                                <option value="chitwan">DAO Chitwan/जिल्ला प्रशासन कार्यालय चितवन</option>
+                                <option value="makwanpur">DAO Makawanpur/जिल्ला प्रशासन कार्यालय मकवानपुर</option>
+                                <option value="nuwakot">DAO Nuwakot/जिल्ला प्रशासन कार्यालय नुवाकोट</option>
+                                <option value="gorkha">DAO Gorkha/जिल्ला प्रशासन कार्यालय गोरखा</option>
+                                <option value="urlabari">AAO Urlabari/ईलाका प्रशासन कार्यालय उर्लाबारी</option>
+                                <option value="parsa">DAO Parsa/जिल्ला प्रशासन कार्यालय पर्सा</option>
+                                <option value="siraha">DAO Siraha/जिल्ला प्रशासन कार्यालय सिराहा</option>
+                                <option value="lahan">AAO Lahan/ईलाका प्रशासन कार्यालय लहान</option>
+                                <option value="kavre">DAO Kavrepalanchok/जिल्ला प्रशासन कार्यालय काभ्रेपलाञ्चोक</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label style="font-size: 16px;">मिति</label>
+                            <div class="nepali-datepicker-container">
+                                <input type="text" id="appointmentDate" class="form-input" placeholder="YYYY-MM-DD"
+                                    readonly style="background-color: #fff; cursor: pointer;">
+                                <div id="nepaliDatepicker" class="nepali-datepicker">
+                                    <div class="ndp-header">
+                                        <button class="ndp-btn" id="ndpPrevMonth">&lt;</button>
+                                        <div class="ndp-selectors">
+                                            <select id="ndpMonth" class="ndp-select">
+                                                <option value="0">Baishakh</option>
+                                                <option value="1">Jestha</option>
+                                                <option value="2">Ashad</option>
+                                                <option value="3">Shrawan</option>
+                                                <option value="4">Bhadra</option>
+                                                <option value="5">Ashwin</option>
+                                                <option value="6">Kartik</option>
+                                                <option value="7">Mangsir</option>
+                                                <option value="8" selected>Poush</option>
+                                                <option value="9">Magh</option>
+                                                <option value="10">Falgun</option>
+                                                <option value="11">Chaitra</option>
+                                            </select>
+                                            <select id="ndpYear" class="ndp-select">
+                                                <option value="2081">2081</option>
+                                                <option value="2082" selected>2082</option>
+                                                <option value="2083">2083</option>
+                                            </select>
+                                        </div>
+                                        <button class="ndp-btn" id="ndpNextMonth">&gt;</button>
+                                    </div>
+                                    <div class="ndp-days-header">
+                                        <span>आ</span>
+                                        <span>सो</span>
+                                        <span>मं</span>
+                                        <span>बु</span>
+                                        <span>बि</span>
+                                        <span>शु</span>
+                                        <span>श</span>
+                                    </div>
+                                    <div class="ndp-grid" id="ndpGrid">
+                                        <!-- Days will be generated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Search button removed as per user request -->
+                </div>
+            </fieldset>
+        </div>
+
+        <!-- Preview Tab -->
+        <div class="tab-content" id="preview-content">
+            <div class="preview-container">
+                <div class="preview-header">
+                    <img src="assets/nepal-emblem.png" alt="Nepal Emblem" class="preview-emblem">
+                    <h2 class="preview-title">Department of National ID and Civil Registration</h2>
+                    <p class="preview-subtitle">National Identity Card Enrollment Application</p>
+                </div>
+                <div id="preview-data-container">
+                    <!-- Data will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button class="prev-btn" id="prevBtn" style="display: none;">Previous</button>
+            <button class="next-btn" id="nextBtn">Next</button>
+        </div>
+    </main>
+
+    <script src="enrollment-script.js"></script>
+</body>
+
+</html>

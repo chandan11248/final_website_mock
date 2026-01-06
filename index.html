@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal NID - Enter Mobile Number</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="assets/nepal-emblem.png" alt="Nepal Government Emblem" class="emblem">
+        </div>
+        
+        <h1 class="title">Enter your Mobile Number</h1>
+        
+        <form class="mobile-form" id="mobileForm">
+            <div class="input-group">
+                <input 
+                    type="tel" 
+                    id="mobileNumber" 
+                    class="mobile-input" 
+                    placeholder="Mobile No."
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    required
+                >
+                <button type="submit" class="submit-btn" aria-label="Submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 16 16 12 12 8"></polyline>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

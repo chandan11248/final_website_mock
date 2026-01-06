@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal NID - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="dashboard-body">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <img src="assets/nepal-emblem.png" alt="Nepal Government Emblem" class="header-emblem">
+            <div class="header-text">
+                <span class="gov-text">Government of Nepal</span>
+                <span class="ministry-text">Ministry of Home Affairs</span>
+                <span class="dept-text">Department of National ID and Civil Registration</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <img src="assets/flagmov.gif" alt="Nepal Flag" class="nepal-flag" id="nepalFlag">
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <a href="#" class="nav-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            Home
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="enrollment-section">
+            <button class="new-enrollment-btn" id="newEnrollmentBtn">New Enrollment</button>
+        </div>
+
+        <!-- Table Controls -->
+        <div class="table-controls">
+            <div class="entries-control">
+                <span>Show</span>
+                <select id="entriesSelect" class="entries-select">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                <span>entries</span>
+            </div>
+            <div class="search-control">
+                <label for="searchInput">Search:</label>
+                <input type="text" id="searchInput" class="search-input">
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <table class="data-table" id="dataTable">
+                <thead>
+                    <tr>
+                        <th class="sortable">S.N <span class="sort-icon">↕</span></th>
+                        <th class="sortable">Application No. <span class="sort-icon">↕</span></th>
+                        <th class="sortable">Name <span class="sort-icon">↕</span></th>
+                        <th class="sortable">DOB <span class="sort-icon">↕</span></th>
+                        <th class="sortable">Application Status <span class="sort-icon">↕</span></th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="no-data">
+                        <td colspan="6">No data available in table</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+            <div class="showing-info">Showing 0 to 0 of 0 entries</div>
+            <div class="pagination-controls">
+                <button class="pagination-btn" id="prevBtn">Previous</button>
+                <button class="pagination-btn" id="nextBtn">Next</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard-script.js"></script>
+</body>
+
+</html>

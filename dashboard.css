@@ -1,0 +1,298 @@
+/* Dashboard Styles */
+
+.dashboard-body {
+    background-color: #ffffff;
+    padding-top: 0;
+    display: block;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-emblem {
+    width: 70px;
+    height: auto;
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.gov-text {
+    font-size: 14px;
+    color: #1a73e8;
+}
+
+.ministry-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #c41e3a;
+}
+
+.dept-text {
+    font-size: 14px;
+    color: #c41e3a;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.nepal-flag {
+    width: 60px;
+    height: auto;
+}
+
+.nepal-flag.waving {
+    animation: wave 2s ease-in-out infinite;
+    transform-origin: left center;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0deg) skewY(0deg);
+    }
+
+    25% {
+        transform: rotate(2deg) skewY(1deg);
+    }
+
+    50% {
+        transform: rotate(0deg) skewY(-1deg);
+    }
+
+    75% {
+        transform: rotate(-2deg) skewY(1deg);
+    }
+}
+
+/* Navigation Styles */
+.dashboard-nav {
+    background-color: #2196F3;
+    padding: 10px 30px;
+}
+
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content Styles */
+.dashboard-main {
+    padding: 20px 30px;
+}
+
+.enrollment-section {
+    margin-bottom: 20px;
+}
+
+.new-enrollment-btn {
+    background-color: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.new-enrollment-btn:hover {
+    background-color: #1976D2;
+}
+
+/* Table Controls */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.entries-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+.entries-select {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.search-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+.search-input {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+/* Data Table Styles */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table thead th {
+    background-color: #2196F3;
+    color: #ffffff;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 500;
+    border: 1px solid #1976D2;
+    white-space: nowrap;
+}
+
+.data-table thead th.sortable {
+    cursor: pointer;
+}
+
+.data-table thead th .sort-icon {
+    margin-left: 5px;
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+.data-table tbody td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f0f0f0;
+}
+
+.data-table tbody tr.no-data td {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Pagination Styles */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.showing-info {
+    font-size: 14px;
+    color: #c41e3a;
+}
+
+.pagination-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.pagination-btn {
+    background-color: transparent;
+    color: #1a73e8;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.pagination-btn:hover {
+    color: #1557b0;
+    text-decoration: underline;
+}
+
+.pagination-btn:disabled {
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .header-left {
+        flex-direction: column;
+    }
+
+    .table-controls {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .pagination-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
