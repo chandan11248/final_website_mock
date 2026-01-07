@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
             createRow('Birth Place', getVal('birthPlace')),
             createRow('Gender', getVal('gender')),
             createRow('Marital Status', getVal('maritalStatus')),
-            createRow('Education', getVal('education')),
+            // createRow('Education', getVal('education')), // Removed
             createRow('Profession', getVal('profession')),
             createRow('Caste', getVal('caste')),
             createRow('Religion', getVal('religion'))
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function () {
             district: document.getElementById('district')?.value || '',
             gender: document.getElementById('gender')?.value || '',
             maritalStatus: document.getElementById('maritalStatus')?.value || '',
-            education: document.getElementById('education')?.value || '',
+            // education: document.getElementById('education')?.value || '', // Removed
             profession: document.getElementById('profession')?.value || '',
             caste: document.getElementById('caste')?.value || '',
             religion: document.getElementById('religion')?.value || '',
@@ -352,54 +352,14 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem('nid_enrollment', JSON.stringify(formData));
 
         // Show success modal instead of alert
-        showSuccessModal(formData.requestNo);
+        // showSuccessModal(formData.requestNo);
+        window.location.href = 'success.html';
     }
 
-    // Success Modal Function
+    // Success Modal Function (Deprecated - handled by success.html)
     function showSuccessModal(referenceId) {
-        const modal = document.getElementById('successModal');
-        const modalRefId = document.getElementById('modalReferenceId');
-        const modalOkBtn = document.getElementById('modalOkBtn');
-        const modalCloseBtn = document.getElementById('modalCloseBtn');
-
-        // Set reference ID
-        if (modalRefId) {
-            modalRefId.textContent = referenceId;
-        }
-
-        // Show modal
-        if (modal) {
-            modal.classList.add('show');
-        }
-
-        // Close button handler
-        const closeModal = () => {
-            if (modal) {
-                modal.classList.remove('show');
-            }
-            // Redirect to dashboard after a short delay
-            setTimeout(() => {
-                window.location.href = 'dashboard.html';
-            }, 300);
-        };
-
-        // Add event listeners
-        if (modalOkBtn) {
-            modalOkBtn.addEventListener('click', closeModal);
-        }
-
-        if (modalCloseBtn) {
-            modalCloseBtn.addEventListener('click', closeModal);
-        }
-
-        // Close on overlay click
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeModal();
-                }
-            });
-        }
+        // Redirection handled above
+        window.location.href = 'success.html';
     }
 
     // Set today's date for DOB field
@@ -491,18 +451,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return num.toString().split('').map(d => nepaliDigits[d]).join('');
     }
 
-    // --- Image Compression Logic ---
-    const MAX_SIZE_KB = 500;
+    // --- File Upload Logic ---
 
     function handleFileUpload(inputId, previewId, cardId) {
         const input = document.getElementById(inputId);
         const preview = document.getElementById(previewId);
         const card = document.getElementById(cardId);
-        const suffix = inputId.toLowerCase().includes('front') ? 'Front' : 'Back';
-
-        const originalSizeEl = document.getElementById(`originalSize${suffix}`);
-        const compressedSizeEl = document.getElementById(`compressedSize${suffix}`);
-        const savingsEl = document.getElementById(`savings${suffix}`);
         const statusHeader = card?.querySelector('.status-header');
 
         if (!input) return;
@@ -514,81 +468,26 @@ document.addEventListener('DOMContentLoaded', function () {
             // Show card and set to processing
             card.classList.add('visible');
             statusHeader.className = 'status-header processing';
-            statusHeader.innerHTML = '<div class="loading-spinner"></div><span>प्रशोधन हुँदैछ...</span>';
+            statusHeader.innerHTML = '<div class="loading-spinner"></div><span>Uploading...</span>';
             preview.classList.remove('visible');
 
-            compressImage(file, MAX_SIZE_KB, function (compressedDataUrl) {
-                // Determine size saving
-                const originalSize = file.size / 1024;
-                const compressedSize = (compressedDataUrl.length * 3 / 4) / 1024; // approx base64 size
-                const savings = ((originalSize - compressedSize) / originalSize * 100).toFixed(1);
+            // Simulate slight delay for effect or just immediate
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = function (event) {
+                const dataUrl = event.target.result;
 
-                // Update UI
-                preview.innerHTML = `<img src="${compressedDataUrl}" alt="Preview" class="preview-img">`;
+                // Update UI immediately
+                preview.innerHTML = `<img src="${dataUrl}" alt="Preview" class="preview-img">`;
                 preview.classList.add('visible');
 
-                originalSizeEl.textContent = `${originalSize.toFixed(2)} KB`;
-                compressedSizeEl.textContent = `${compressedSize.toFixed(2)} KB`;
-                savingsEl.textContent = `${savings}% बचत - सफलतापूर्वक खुम्चाइयो`;
-
                 statusHeader.className = 'status-header success';
-                statusHeader.innerHTML = '<span class="success-icon">✅</span><span>सफलतापूर्वक खुम्चाइयो</span>';
+                statusHeader.innerHTML = '<span class="success-icon">✅</span><span>Uploaded</span>';
 
-                // Store compressed data in attribute for submission
-                input.setAttribute('data-compressed', compressedDataUrl);
-            });
-        });
-    }
-
-    function compressImage(file, maxSizeKB, callback) {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = function (event) {
-            const img = new Image();
-            img.src = event.target.result;
-            img.onload = function () {
-                const canvas = document.createElement('canvas');
-                let width = img.width;
-                let height = img.height;
-
-                // Max dimensions to avoid massive canvas
-                const MAX_DIM = 1600;
-                if (width > MAX_DIM || height > MAX_DIM) {
-                    if (width > height) {
-                        height = Math.round(height * (MAX_DIM / width));
-                        width = MAX_DIM;
-                    } else {
-                        width = Math.round(width * (MAX_DIM / height));
-                        height = MAX_DIM;
-                    }
-                }
-
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-
-                let quality = 0.9;
-                let dataUrl = canvas.toDataURL('image/jpeg', quality);
-
-                // Reduce quality until size is under limit
-                // Simple iterative approach
-                const checkSize = (url) => (url.length * 3 / 4) / 1024;
-
-                const attemptCompression = () => {
-                    let currentSize = checkSize(dataUrl);
-                    if (currentSize > maxSizeKB && quality > 0.1) {
-                        quality -= 0.1;
-                        dataUrl = canvas.toDataURL('image/jpeg', quality);
-                        attemptCompression();
-                    } else {
-                        callback(dataUrl);
-                    }
-                };
-
-                attemptCompression();
+                // Store data in attribute for submission
+                input.setAttribute('data-compressed', dataUrl); // Keeping attribute name compatible
             };
-        };
+        });
     }
 
     // Initialize file handlers

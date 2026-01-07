@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सफलतापूर्वक दर्ता भयो - NID Pre-Enrollment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Mukta', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .success-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 40px 50px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .success-icon svg {
+            width: 80px;
+            height: 80px;
+            stroke: #4CAF50;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .success-title {
+            color: #2e7d32;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+
+        .success-subtitle {
+            color: #4CAF50;
+            font-size: 18px;
+            margin: 0 0 25px 0;
+            font-weight: 500;
+        }
+
+        .reference-box {
+            background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+            color: white;
+        }
+
+        .reference-label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .reference-value {
+            display: block;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: monospace;
+        }
+
+        .success-message {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .home-btn {
+            background-color: #1976D2;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+        }
+
+        .home-btn:hover {
+            background-color: #1565C0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .success-container {
+                padding: 30px 20px;
+            }
+
+            .reference-value {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-container">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        </div>
+        <h1 class="success-title">सफलतापूर्वक पेश गरियो</h1>
+        <h2 class="success-subtitle">Submitted Successfully</h2>
+
+        <div class="reference-box">
+            <span class="reference-label">तपाईंको अनुरोध नम्बर (Your Request Number)</span>
+            <span class="reference-value" id="requestNo">...</span>
+        </div>
+
+        <div class="success-message">
+            <p>तपाईंको राष्ट्रिय परिचयपत्रको लागि पूर्व-दर्ता फारम सफलतापूर्वक पेश गरिएको छ। कृपया माथिको अनुरोध नम्बर
+                सुरक्षित राख्नुहोला।</p>
+            <p style="font-style: italic; color: #777;">Your pre-enrollment form for National ID has been submitted
+                successfully. Please allow pop-ups to download your application PDF if it doesn't start automatically.
+            </p>
+        </div>
+
+        <a href="dashboard.html" class="home-btn">ड्यासबोर्डमा जानुहोस् (Go to Dashboard)</a>
+    </div>
+
+    <script>
+        // Retrieve submission data from localStorage
+        const formData = JSON.parse(localStorage.getItem('nid_enrollment') || '{}');
+        const requestNoEl = document.getElementById('requestNo');
+
+        if (formData && formData.requestNo) {
+            requestNoEl.textContent = formData.requestNo;
+        } else {
+            requestNoEl.textContent = 'N/A';
+        }
+
+        // Clear local storage data (optional, or keep for session)
+        // localStorage.removeItem('nid_enrollment');
+    </script>
+</body>
+
+</html>

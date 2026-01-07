@@ -250,11 +250,33 @@
     .tab-container {
         flex-direction: column;
         gap: 10px;
+        padding: 10px;
+        /* Reduced padding */
+    }
+
+    .enrollment-main {
+        padding: 10px;
+        /* Reduced padding */
+        overflow-x: hidden;
+        /* Prevent horizontal scroll */
     }
 
     .tabs {
+        display: flex;
+        /* Ensure it's felx */
         flex-wrap: wrap;
+        /* Allow wrapping */
         justify-content: center;
+        width: 100%;
+        /* Full width */
+    }
+
+    .tab {
+        flex: 1 1 40%;
+        /* Allow tabs to shrink and grow, min width 40% */
+        font-size: 13px;
+        /* Smaller font */
+        padding: 10px 2px;
     }
 
     .preview-tab {
@@ -272,6 +294,44 @@
         gap: 10px;
         align-items: flex-start;
     }
+
+    .form-section {
+        padding: 15px 10px;
+        /* Reduced padding */
+    }
+
+    .request-number {
+        width: 100%;
+        /* Full width request number */
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab {
+        flex: 1 1 100%;
+        /* Stack tabs on very small screens if needed, or keep 50% */
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .form-section legend {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        /* Stack buttons */
+        gap: 10px;
+    }
+
+    .prev-btn,
+    .next-btn {
+        width: 100%;
+        margin-right: 0;
+    }
 }
 
 /* Nepali Date Picker Styles */
@@ -285,6 +345,8 @@
     top: 100%;
     right: 0;
     width: 300px;
+    max-width: 90vw;
+    /* Prevent overflow on small screens */
     background: #fff;
     border: 1px solid #1976D2;
     border-radius: 4px;

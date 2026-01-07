@@ -9,6 +9,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Sample data (empty for now, can be populated later)
     let applications = [];
+
+    // Load data from localStorage
+    const savedData = JSON.parse(localStorage.getItem('nid_enrollment') || '{}');
+    if (savedData && savedData.requestNo) {
+        applications.push({
+            applicationNo: savedData.requestNo,
+            name: `${savedData.firstNameNp || ''} ${savedData.lastNameNp || ''}`.trim() || 'Unknown',
+            dob: savedData.dobNp || 'N/A',
+            status: 'In Progress' // Mock status
+        });
+    }
     let currentPage = 1;
     let entriesPerPage = 10;
 
@@ -84,6 +95,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 <td>${app.dob}</td>
                 <td>${app.status}</td>
                 <td>
+                    <button class="action-btn edit-btn">Edit</button>
+                    <button class="action-btn delete-btn">Delete</button>
                     <button class="action-btn view-btn" data-id="${app.applicationNo}">View</button>
                 </td>
             </tr>
